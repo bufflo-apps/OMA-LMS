@@ -1,0 +1,18 @@
+[package]
+name = "omalms"
+version = "0.6.0"
+description = "OMA-LMS - Sonic 화면·기능 구조의 LMS(Lyrion) 전용 플레이어 (BuffloMusic v40 LMS 수정 병합)"
+authors = ["Bufflo"]
+edition = "2021"
+
+[lib]
+name = "omalms_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

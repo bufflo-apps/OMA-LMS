@@ -1,0 +1,68 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Sonic(BuffloMusic v40) 화면·기능 구조 그대로, 접속 대상만 LMS(Lyrion) 하나로 제한. 왼쪽 플레이리스트 / 2단 디렉토리·장르 / 가운데 라이브러리·재생목록 / 오른쪽 Queue(같은 곡·순서), 하단 재생바, 설정 LMS·일반 탭. Version omalms-v6 · v0.6.0 bottom corner.",
+      "features": [
+        "BuffloMusic v40 source whole as base, LMS-only restriction (ALLOWED=['lms']); Sonic screen/function structure preserved",
+        "All v40 LMS fixes restored that Sonic-v21 copy v2 had lost: address normalization (IP only -> :9000, /material etc stripped, 9090 warning, no-ID connect test)",
+        "Playlists found 5 ways: server query tags:ux, player-context query, local playlist-folder files, favorites playlists, musicfolder walk; counts + diagnosis + rescan_playlists",
+        "Player picker (auto = connected+powered first) + saved pick, power-on before play, player param on every LMS command",
+        "재생목록=Queue identical: whole center list sent as LMS player queue with index; search/filter/sort/add/remove keep Queue in sync",
+        "Library paging, genres, folders, favorites, playlist create/delete/rename/add/remove incl. file playlists, rescan, cover /music/<coverid>/cover.jpg, 1s progress poll, shuffle/repeat/crossfade",
+        "Embedded Tocata/VuIO code kept from original but never started in this app; LMS is an external JSON-RPC client, no embedded LMS server",
+        "Settings/queue/player pick in original ~/.config/buffloplayer (saved LMS address carried over); no new password/token",
+        "MIT LICENSE; Tocata GPL-3.0 / VuIO MIT-Apache license files kept"
+      ],
+      "github": "",
+      "id": "omalms",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v6",
+      "links": [],
+      "memo": "v6 merge-restore 2026-12-24: v2 was a BuffloSonic v21 copy missing all LMS fixes made up to BuffloMusic v40; v4 restored the v40 LMS backend into a simple screen. v6 = v40 whole source + LMS-only restriction, so Sonic structure and fixed code are both present. servers.rs/extra.js/app.js identical to v40. Real LMS connection/playback and PC AppImage build/run NOT yet verified.",
+      "name": "OMA-LMS",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: LMS-only player. Connect button (no auto-connect), player picker (commands to selected player only), Playlists/Track list/Queue three columns, play/pause/next/prev/volume/seek, progress via 1s status polling, album art, 10 themes, EN/KO.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-23",
+          "note": "Common progress/status card (pastel caramel): Connect shows real steps (players 1/2, playlists 2/2) with %, playlist track loading and Load & Play show start/done/failed cards, and settings-save errors notify instead of being swallowed.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-LMS (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v4",
+          "date": "2026-12-24",
+          "note": "Emergency restore: original BuffloMusic v40 LMS backend brought back whole (5-path playlist search incl. local playlist files, library/genres/folders/favorites, playlist create/delete/rename/add/remove, whole-queue play, auto player pick + power-on, shuffle/repeat, rescan, https/curl fallback). Fixed v3 connection bugs: /material address 404, https rejected, sync blocking commands, 1s whole-queue poll pile-up, first-player-even-if-offline, playlist failure killing connect, invented cover size URL, 500-track limits.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v6",
+          "date": "2026-12-24",
+          "note": "Merge restore: BuffloMusic v40 whole source with LMS-only restriction. Restores every LMS fix lost in Sonic-v21 copy v2 (address normalization, 5-path playlists, player pick + power-on, 재생목록=Queue, library/genres/folders/favorites/edit/cover, progress poll) while keeping the Sonic screen structure. Do not build v2 or v4.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        }
+      ],
+      "zip_prefix": "omalms"
+    }
+  ]
+}
