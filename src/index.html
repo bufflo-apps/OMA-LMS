@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="caramel">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-LMS</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="progress.css">
+</head>
+<body>
+<header class="top">
+  <input id="server" type="text" spellcheck="false" placeholder="192.168.0.84" data-tip-key="tipServer">
+  <input id="user" type="text" spellcheck="false" placeholder="ID (optional)" data-tip-key="tipAuth">
+  <input id="pass" type="password" placeholder="PW (optional)" data-tip-key="tipAuth">
+  <button id="connect" data-tip-key="tipConnect"></button>
+  <select id="player" data-tip-key="tipPlayer"></select>
+  <span class="spacer"></span>
+  <span id="connDot" class="dot off"></span>
+  <span id="connText" class="conn"></span>
+  <select id="theme" data-tip-key="tipTheme"></select>
+  <select id="lang" data-tip-key="tipLang">
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+  </select>
+</header>
+
+<main class="cols">
+  <section class="col">
+    <div class="colhead"><span id="hLeft"></span><span id="leftInfo" class="sub"></span></div>
+    <div class="tabs" id="leftTabs">
+      <button data-tab="playlists"></button>
+      <button data-tab="library"></button>
+      <button data-tab="genres"></button>
+      <button data-tab="folders"></button>
+      <button data-tab="favorites"></button>
+    </div>
+    <div id="leftList" class="list"></div>
+    <div class="colfoot" id="leftFoot">
+      <button id="plNew" class="small"></button>
+      <button id="plRename" class="small"></button>
+      <button id="plDelete" class="small"></button>
+      <button id="plRescan" class="small"></button>
+      <button id="libRescan" class="small"></button>
+      <button id="folderBack" class="small"></button>
+    </div>
+  </section>
+  <section class="col grow">
+    <div class="colhead">
+      <span id="hTracks"></span><span id="tracksName" class="sub"></span>
+      <button id="loadPlay" class="small" data-tip-key="tipLoadPlay" disabled></button>
+      <button id="moreTracks" class="small" hidden></button>
+    </div>
+    <div id="tracks" class="list"></div>
+  </section>
+  <section class="col grow">
+    <div class="colhead"><span id="hQueue"></span><span id="queueInfo" class="sub"></span></div>
+    <div id="queue" class="list"></div>
+  </section>
+</main>
+
+<footer class="player">
+  <div id="cover" class="cover"><span id="coverNote">♪</span><img id="coverImg" alt=""></div>
+  <div class="now">
+    <div id="nowTitle" class="now-title">—</div>
+    <div id="nowSub" class="now-sub"></div>
+    <div class="progress-row">
+      <span id="timeCur" class="time">0:00</span>
+      <input id="progress" type="range" min="0" max="1000" value="0" data-tip-key="tipSeek">
+      <span id="timeDur" class="time">0:00</span>
+    </div>
+  </div>
+  <div class="controls">
+    <button id="shuffle" class="ctl small-ctl" data-tip-key="tipShuffle">🔀</button>
+    <button id="prev" class="ctl" data-tip-key="tipPrev">⏮</button>
+    <button id="playPause" class="ctl big" data-tip-key="tipPlayPause">▶</button>
+    <button id="stop" class="ctl" data-tip-key="tipStop">⏹</button>
+    <button id="next" class="ctl" data-tip-key="tipNext">⏭</button>
+    <button id="repeat" class="ctl small-ctl" data-tip-key="tipRepeat">🔁</button>
+    <button id="favNow" class="ctl small-ctl" data-tip-key="tipFav">♥</button>
+  </div>
+  <div class="vol">
+    <span>🔊</span>
+    <input id="volume" type="range" min="0" max="100" value="50" data-tip-key="tipVolume">
+    <span id="volVal" class="time">50</span>
+  </div>
+  <span class="version">omalms-v4 · v0.4.0</span>
+</footer>
+
+<div id="tooltip"></div>
+<script src="progress.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

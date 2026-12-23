@@ -1,0 +1,64 @@
+{
+  "apps": [
+    {
+      "alarm_seen_version": "",
+      "design": "Logitech/Lyrion Media Server only, one selected player (or auto: connected+powered first). Top: LMS address (IP only -> :9000, /material etc stripped) + optional ID/PW (only if LMS auth is on) + Connect (never auto-connects) + player picker + theme/language. Left browse tabs: Playlists / Library / Genres / Folders / Favorites. Center Track list (재생목록), right Queue (same songs, same order). Bottom: cover, prev/play-pause/stop/next, shuffle/repeat/favorite, progress (1s light status poll, busy-guarded), volume. Backend is the original BuffloMusic v40 servers.rs LMS code. Version omalms-v4 · v0.4.0 bottom corner.",
+      "features": [
+        "Original BuffloMusic v40 LMS backend restored whole (servers.rs LMS ~2,200 lines in src-tauri/src/lms.rs, async spawn_blocking)",
+        "Address: IP only -> http://IP:9000; /material /default /index.html /jsonrpc.js, query, quotes stripped; https + redirect + optional Basic auth via curl fallback; 9090 CLI-port warning",
+        "Connect = serverstatus test (version/songs/players) then playlists; playlist failure no longer kills the connection",
+        "Playlists found 5 ways like original: server query tags:ux, player-context query, local playlist-folder files (pref playlistdir/mediadirs, m3u/m3u8/pls/xspf/wpl), favorites playlists, musicfolder walk; counts + diagnosis message",
+        "Playlist tracks with file:/fav: handling and same-name file/favorite fallback when DB is empty; limit 5000",
+        "Create/delete/rename playlist, add/remove track, rescan playlist folder, library rescan",
+        "Library paging (titles offset/limit), genres + genre tracks, music folders, favorites (즐겨찾기 playlist) + set_favorite",
+        "Player picker with Auto (connected+powered first) + saved pick; offline/off shown; power-on before play",
+        "Play sends whole track list as player queue (same songs/order), numeric id resolution, 500-batch, file-url fallback, empty-queue error",
+        "Play/pause/stop/next/prev/seek/volume, shuffle/repeat(one/all)/crossfade modes, queue move up/down",
+        "Progress: 1s light status (current only) busy-guarded poll; full Queue fetched on change; cover /music/<coverid>/cover.jpg",
+        "Settings ~/.local/share/omalms/settings.json (0600); no new password/token, ID/PW optional only for LMS auth",
+        "Common progress/status card; 10 themes; English default / Korean saved; fast tooltips"
+      ],
+      "github": "",
+      "id": "omalms",
+      "kind": "desktop",
+      "last_run_method": "",
+      "latest": "v4",
+      "links": [],
+      "memo": "v4 emergency restore 2026-12-24: v1-v3 split had dropped most of the original LMS code and did not connect for Bufflo. No embedded LMS server exists (original embedded servers are Tocata/Subsonic + VuIO/DLNA, unrelated to LMS). Core tests + mock-LMS RPC test pass here; real LMS/player connection and PC AppImage build/run NOT yet verified — Bufflo PC check needed.",
+      "name": "OMA-LMS",
+      "site": "",
+      "versions": [
+        {
+          "blocked": false,
+          "date": "2026-12-23",
+          "memo": "",
+          "note": "First version: LMS-only player. Connect button (no auto-connect), player picker (commands to selected player only), Playlists/Track list/Queue three columns, play/pause/next/prev/volume/seek, progress via 1s status polling, album art, 10 themes, EN/KO.",
+          "status": "이전",
+          "version": "v1"
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-23",
+          "note": "Common progress/status card (pastel caramel): Connect shows real steps (players 1/2, playlists 2/2) with %, playlist track loading and Load & Play show start/done/failed cards, and settings-save errors notify instead of being swallowed.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-LMS (OMA- distribution naming). No functional change."
+        },
+        {
+          "version": "v4",
+          "date": "2026-12-24",
+          "note": "Emergency restore: original BuffloMusic v40 LMS backend brought back whole (5-path playlist search incl. local playlist files, library/genres/folders/favorites, playlist create/delete/rename/add/remove, whole-queue play, auto player pick + power-on, shuffle/repeat, rescan, https/curl fallback). Fixed v3 connection bugs: /material address 404, https rejected, sync blocking commands, 1s whole-queue poll pile-up, first-player-even-if-offline, playlist failure killing connect, invented cover size URL, 500-track limits.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        }
+      ],
+      "zip_prefix": "omalms"
+    }
+  ]
+}
