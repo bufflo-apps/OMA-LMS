@@ -5,7 +5,7 @@
  "kind": "linux",
  "version": "v6",
  "display_version": "0.6.0",
- "released_at": "2026-12-24",
+ "released_at": "2026-12-25",
  "summary": "Logitech Media Server only, one selected player. Top line: server address + Connect button (never auto-connects) + player picker + theme/language. Three columns with exact terms: Playlists (left, saved lists) / Track list (center, songs of the chosen playlist, preview) / Queue (right, selected player's queue, same songs same order). Bottom player bar: album art, title/artist/album, prev/play-pause/next, progress bar with 1s status polling, volume. Rust+Tauri, 10 themes, English default / Korean saved, fast tooltips, version omalms-v1 · v0.1.0 bottom corner.",
  "category": "데스크톱·유틸리티",
  "title_ko": "OMA-LMS",
